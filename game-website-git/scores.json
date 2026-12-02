@@ -1,0 +1,102 @@
+{
+  "tebak-kata": [
+    {
+      "nama": "yono",
+      "skor": -2
+    },
+    {
+      "nama": "heri",
+      "skor": 0
+    },
+    {
+      "nama": "vin",
+      "skor": 235
+    },
+    {
+      "nama": "heriyan",
+      "skor": -2
+    },
+    {
+      "nama": "heriiiii",
+      "skor": 237
+    },
+    {
+      "nama": "keong balap",
+      "skor": 121,
+      "timestamp": "2026-10-01T08:46:25.848175+00:00"
+    }
+  ],
+  "memory-card": [
+    {
+      "nama": "heri",
+      "skor": 60
+    },
+    {
+      "nama": "heriyan",
+      "skor": 60
+    },
+    {
+      "nama": "vin",
+      "skor": 262,
+      "timestamp": "2026-10-02T20:51:53.364756+00:00"
+    },
+    {
+      "nama": "HR",
+      "skor": 60
+    },
+    {
+      "nama": "keong balap",
+      "skor": 60,
+      "timestamp": "2026-10-01T08:45:20.250126+00:00"
+    },
+    {
+      "nama": "farid",
+      "skor": 110,
+      "timestamp": "2026-10-02T12:53:58.826169+00:00"
+    }
+  ],
+  "tic-tac-toe": [
+    {
+      "nama": "HR",
+      "skor": 9
+    },
+    {
+      "nama": "vin",
+      "skor": 9
+    },
+    {
+      "nama": "heriyan",
+      "skor": 9
+    }
+  ],
+  "space-shooter": [
+    {
+      "nama": "vin",
+      "skor": 270,
+      "timestamp": "2026-10-01T12:35:03.825957+00:00"
+    },
+    {
+      "nama": "heriyan",
+      "skor": 140
+    },
+    {
+      "nama": "heriiiii",
+      "skor": 10
+    },
+    {
+      "nama": "HR",
+      "skor": 220,
+      "timestamp": "2026-10-01T01:06:54.700781"
+    },
+    {
+      "nama": "heri",
+      "skor": 105,
+      "timestamp": "2026-09-30T01:53:51.612896"
+    },
+    {
+      "nama": "keong balap",
+      "skor": 230,
+      "timestamp": "2026-10-01T12:25:59.861386+00:00"
+    }
+  ]
+}

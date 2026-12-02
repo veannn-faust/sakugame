@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SakuGame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=9">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <div class="bg-dekor" aria-hidden="true">
+    <span class="bintang-jatuh bj-1"></span>
+    <span class="bintang-jatuh bj-2"></span>
+    <span class="bintang-jatuh bj-3"></span>
+    <span class="ikon-mengambang im-1">🕹️</span>
+    <span class="ikon-mengambang im-2">👾</span>
+    <span class="ikon-mengambang im-3">✨</span>
+    <span class="ikon-mengambang im-4">🎮</span>
+    <span class="ikon-mengambang im-5">🏆</span>
+    <span class="ikon-mengambang im-6">⭐</span>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <h1>🎮 SakuGame</h1>
+      <p class="subtitle">Pilih game, masukkan namamu, dan mulai main!</p>
+      
+      <div class="hero-action">
+        <div class="nama-input-wrapper">
+          <label for="inputNama">Siapa namamu?</label>
+          <div class="nama-input-group">
+            <input type="text" id="inputNama" placeholder="Masukkan nama..." maxlength="20">
+            <button id="btnSetNama" class="btn-set-nama">Mulai</button>
+          </div>
+          <p id="pesanNama" class="pesan-error"></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-content">
+      <section class="stats-section">
+        <div class="stats-grid" id="statsBar">
+          <div class="stat-item">
+            <span class="stat-angka" id="statTotalGame">-</span>
+            <span class="stat-label">Game</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-angka" id="statTotalPemain">-</span>
+            <span class="stat-label">Pemain</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-angka" id="statTotalRekor">-</span>
+            <span class="stat-label">Rekor</span>
+          </div>
+          <div class="stat-item highlight-juara">
+            <span class="stat-angka" id="statJuaraNama">-</span>
+            <span class="stat-label">Juara Global 👑</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="trending-section" id="trendingSection" style="display:none;">
+        <h3 class="section-title">🔥 Trending Sekarang</h3>
+        <div class="trending-list" id="trendingList"></div>
+      </div>
+
+      <section class="game-explorer">
+        <div class="explorer-header">
+          <h3 class="section-title">🎮 Jelajahi Game</h3>
+          <div class="explorer-controls">
+            <div class="cari-wrapper">
+              <input type="text" id="inputCari" placeholder="🔍 Cari game...">
+            </div>
+            <div class="filter-bar" id="filterBar">
+              <button class="filter-tab aktif" data-kategori="semua">Semua</button>
+              <button class="filter-tab" data-kategori="kata">Kata</button>
+              <button class="filter-tab" data-kategori="puzzle">Puzzle</button>
+              <button class="filter-tab" data-kategori="strategi">Strategi</button>
+              <button class="filter-tab" data-kategori="arcade">Arcade</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Game cards akan dirender via JS -->
+        </div>
+        <p class="pesan-kosong" id="pesanKosong" style="display:none;">Game tidak ditemukan.</p>
+      </section>
+
+      <!-- SECTION LEADERBOARD BARU -->
+      <section class="leaderboard-section">
+        <div class="section-header">
+          <h3 class="section-title">🏆 Top Global SakuGame</h3>
+          <div class="leaderboard-tabs" id="leaderboardTabs">
+            <button class="tab-btn aktif" data-game="tebak-kata">Kata</button>
+            <button class="tab-btn" data-game="memory-card">Memory</button>
+            <button class="tab-btn" data-game="tic-tac-toe">Tic-Tac-Toe</button>
+            <button class="tab-btn" data-game="space-shooter">Space</button>
+          </div>
+        </div>
+
+        <div class="leaderboard-container card-blur">
+          <!-- Filter Periode -->
+          <div class="period-filter">
+            <button class="period-btn aktif" data-period="semua">Semua Waktu</button>
+            <button class="period-btn" data-period="minggu">Minggu Ini</button>
+            <button class="period-btn" data-period="hari">Hari Ini</button>
+          </div>
+
+          <!-- Podium Top 3 -->
+          <div class="podium-wrapper" id="podiumContainer">
+            <div class="podium p2">
+              <div class="avatar" id="p2-avatar">?</div>
+              <div class="podium-info">
+                <div class="name" id="p2-name">-</div>
+                <div class="score" id="p2-score">0</div>
+              </div>
+              <div class="step">2</div>
+            </div>
+            <div class="podium p1">
+              <div class="crown">👑</div>
+              <div class="avatar" id="p1-avatar">?</div>
+              <div class="podium-info">
+                <div class="name" id="p1-name">-</div>
+                <div class="score" id="p1-score">0</div>
+              </div>
+              <div class="step">1</div>
+            </div>
+            <div class="podium p3">
+              <div class="avatar" id="p3-avatar">?</div>
+              <div class="podium-info">
+                <div class="name" id="p3-name">-</div>
+                <div class="score" id="p3-score">0</div>
+              </div>
+              <div class="step">3</div>
+            </div>
+          </div>
+
+          <!-- List Peringkat 4-10 -->
+          <div class="rank-list" id="rankList">
+            <!-- Isi di-generate via JS -->
+          </div>
+
+          <!-- Status Peringkat User -->
+          <div class="user-rank-card" id="userRankCard" style="display:none;">
+            <div class="user-info">
+              <div class="user-rank-val" id="userRankVal">#--</div>
+              <div class="user-detail">
+                <div class="user-name" id="userRankName">---</div>
+                <div class="user-meta" id="userRankMeta">Mainkan game untuk masuk peringkat!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Template Kartu Game (untuk JS) -->
+    <template id="tmplKartuGame">
+      <div class="kartu-game">
+        <div class="thumbnail">
+          <span class="badge-kategori"></span>
+          <div class="thumb-dekor"></div>
+          <div class="thumb-ikon"></div>
+        </div>
+        <div class="kartu-info">
+          <div class="kartu-header">
+            <h2></h2>
+          </div>
+          <p class="deskripsi"></p>
+          <div class="kartu-footer">
+            <div class="top-player-box">
+              <span class="top-label">Juara 1:</span>
+              <span class="top-val">---</span>
+            </div>
+            <button class="btn-main">Main</button>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <script src="{{ url_for('static', filename='menu.js') }}?v=9"></script>
+  <script src="/static/audio-manager.js?v=5"></script>
+  <script src="{{ url_for('static', filename='cursor.js') }}?v=1"></script>
+</body>
+</html>

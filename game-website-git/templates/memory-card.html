@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card - SakuGame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='memory-card.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="tombol-kembali">← Menu Utama</a>
+    <h1>🃏 Memory Card</h1>
+
+    <!-- LAYAR PILIHAN AWAL -->
+    <div id="startScreen" class="start-screen">
+      <div class="pilihan-kotak">
+        <h2>⚙️ Pilih Mode</h2>
+        
+        <div class="opsi-grup">
+          <h3>🎚️ Level</h3>
+          <div class="opsi-bar">
+            <button class="opsi-btn active" data-level="mudah">Mudah (4×3, 6 pasang)</button>
+            <button class="opsi-btn" data-level="sedang">Sedang (4×4, 8 pasang)</button>
+            <button class="opsi-btn" data-level="sulit">Sulit (6×4, 12 pasang)</button>
+          </div>
+        </div>
+
+        <div class="opsi-grup">
+          <h3>🎨 Tema Kartu</h3>
+          <div class="opsi-bar">
+            <button class="opsi-btn active" data-tema="TKJ">TKJ</button>
+            <button class="opsi-btn" data-tema="Hewan">Hewan</button>
+            <button class="opsi-btn" data-tema="Buah">Buah</button>
+            <button class="opsi-btn" data-tema="Luar Angkasa">Luar Angkasa</button>
+          </div>
+        </div>
+
+        <div class="opsi-grup">
+          <h3>🎲 Mode Acak</h3>
+          <label class="toggle-acak">
+            <input type="checkbox" id="toggleAcak">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🔀 Kartu diacak tiap 6 tebakan (+25% skor)</span>
+          </label>
+        </div>
+
+        <div class="rekor-pribadi">
+          <h4>🏅 Rekor Terbaikmu</h4>
+          <div id="rekorDisplay">
+            <span class="rekor-none">Belum ada rekor</span>
+          </div>
+        </div>
+        <div style="text-align: center; margin-bottom: 12px;">
+          <button id="btnCaraMain" class="btn btn-sekunder" type="button" onclick="if(window.SakuGameHelper)SakuGameHelper.showCaraMain('memory-card')">📖 Cara Main</button>
+        </div>
+        <button id="btnMulaiGame" class="btn btn-utama btn-besar">🎮 MULAI GAME</button>
+      </div>
+    </div>
+
+    <!-- AREA GAME (awalnya tersembunyi) -->
+    <div id="gameArea" style="display: none;">
+      <div class="info-bar">
+        <div class="info-item">Level: <span id="levelLabel">Mudah</span></div>
+        <div class="info-item">Skor: <span id="skor">0</span></div>
+        <div class="info-item">Percobaan: <span id="percobaan">0</span></div>
+        <div class="info-item">Pasangan: <span id="jumlahCocok">0</span>/6</div>
+        <div class="info-item">Waktu: <span id="timer">00:00</span></div>
+        <div class="info-item">Combo: <span id="combo">x1</span></div>
+      </div>
+
+    <div id="grid" class="grid-memori"></div>
+
+    <p id="pesanStatus" class="pesan-status"></p>
+
+    <div class="aksi">
+      <button id="btnMainLagi" class="btn btn-utama" style="display:none;">🔄 Main Lagi</button>
+    </div>
+
+    <div class="leaderboard">
+      <h3>🏆 Skor Tertinggi <span class="level-badge" id="levelBadge">Mudah</span></h3>
+      
+      <div class="leaderboard-tabs">
+        <button class="tab-btn active" data-level="mudah">Mudah</button>
+        <button class="tab-btn" data-level="sedang">Sedang</button>
+        <button class="tab-btn" data-level="sulit">Sulit</button>
+      </div>
+      
+      <ol id="daftarSkor"><li>Memuat...</li></ol>
+    </div>
+  </div>
+
+  <script src="/static/audio-manager.js?v=5"></script>
+  <script src="{{ url_for('static', filename='game-helper.js') }}"></script>
+  <script src="{{ url_for('static', filename='memory-card-final.js') }}?v=1"></script>
+  <script src="{{ url_for('static', filename='cursor.js') }}?v=1"></script>
+</body>
+</html>

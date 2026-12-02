@@ -1,0 +1,17 @@
+{
+  "name": "SakuGame",
+  "short_name": "SakuGame",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#8b5cf6",
+  "description": "Platform game kasual mini seru untuk bermain dan bersaing di leaderboard global.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

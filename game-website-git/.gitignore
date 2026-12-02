@@ -1,0 +1,17 @@
+# Python
+venv/
+venv.bak*/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment / secret — jangan pernah di-commit
+.env
+.env.test
+.secret_key
+
+# Backup internal
+backup_*
+
+# OS
+.DS_Store

@@ -1,0 +1,70 @@
+/* ================================================================
+   LAYOUT KHUSUS DESKTOP untuk HALAMAN MENU UTAMA saja.
+   File ini SENGAJA dipisah dari style.css (yang dipakai semua
+   halaman game) supaya perubahan di sini tidak ikut merusak
+   tampilan halaman Tebak Kata / Memory Card / Tic-Tac-Toe /
+   Space Shooter. Hanya index.html yang boleh memuat file ini.
+
+   .kolom-utama dan .kolom-samping masing-masing mengatur tinggi
+   sendiri (rapat sesuai isinya), tidak saling "menarik" tinggi baris.
+   Di bawah 1100px (HP/tablet) media query ini tidak aktif sama
+   sekali — tampilan & urutan elemen tetap identik seperti sebelumnya.
+   ================================================================ */
+@media (min-width: 1100px) {
+  .container {
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .container > h1,
+  .container > .subtitle {
+    grid-column: 1 / -1;
+  }
+
+  .kolom-utama {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .kolom-samping {
+    grid-column: 2;
+  }
+
+  /* Sidebar: stats disusun vertikal rapat, juara-banner full width */
+  .stats-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .juara-banner {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Kolom utama: rata kiri, bukan rata tengah */
+  .cari-box,
+  .filter-bar {
+    justify-content: flex-start;
+  }
+
+  #inputCari {
+    max-width: 100%;
+  }
+}
+
+/* Batasi supaya tidak terlalu lebar di layar super besar (monitor 4K dst) */
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1320px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}

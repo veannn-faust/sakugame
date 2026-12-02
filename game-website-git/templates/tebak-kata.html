@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tebak Kata - SakuGame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tebak-kata.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="tombol-kembali">← Menu Utama</a>
+    <h1>🔤 Tebak Kata</h1>
+
+    <div class="info-bar">
+      <div class="info-item">Skor: <span id="skor">0</span></div>
+      <div class="info-item">Waktu: <span id="waktu">30</span>s</div>
+      <div class="info-item">Nyawa: <span id="nyawa">5</span></div>
+    </div>
+
+    <p class="kategori">Kategori: <span id="kategori">-</span></p>
+
+    <div id="kotakHuruf" class="kotak-huruf"></div>
+
+    <p id="pesanStatus" class="pesan-status"></p>
+
+    <p class="instruksi-keyboard">⌨️ Ketik huruf di keyboard kamu untuk menebak</p>
+    <div class="papan-ketik" id="papanKetik"></div>
+
+    <div class="aksi">
+      <button id="btnCaraMain" class="btn btn-sekunder" onclick="if(window.SakuGameHelper)SakuGameHelper.showCaraMain('tebak-kata')">📖 Cara Main</button>
+      <button id="btnHint" class="btn btn-sekunder">💡 Hint</button>
+      <button id="btnMainLagi" class="btn btn-utama" style="display:none;">🔄 Main Lagi</button>
+    </div>
+
+    <div class="leaderboard">
+      <h3>🏆 Skor Tertinggi</h3>
+      <ol id="daftarSkor"><li>Memuat...</li></ol>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='audio-manager.js?v=5') }}"></script>
+  <script src="{{ url_for('static', filename='game-helper.js') }}"></script>
+  <script src="{{ url_for('static', filename='tebak-kata.js') }}"></script>
+  <script src="{{ url_for('static', filename='cursor.js') }}?v=1"></script>
+</body>
+</html>

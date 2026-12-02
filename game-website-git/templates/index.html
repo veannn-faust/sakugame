@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SakuGame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#8b5cf6">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=15">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+  <div class="bg-dekor" aria-hidden="true">
+    <span class="bintang-jatuh bj-1"></span>
+    <span class="bintang-jatuh bj-2"></span>
+    <span class="bintang-jatuh bj-3"></span>
+    <span class="ikon-mengambang im-1">🕹️</span>
+    <span class="ikon-mengambang im-2">👾</span>
+    <span class="ikon-mengambang im-3">✨</span>
+    <span class="ikon-mengambang im-4">🎮</span>
+    <span class="ikon-mengambang im-5">🏆</span>
+    <span class="ikon-mengambang im-6">⭐</span>
+  </div>
+
+  <!-- CHALLENGE BANNER (B6) -->
+  <div id="challengeBanner" class="challenge-banner" style="display:none;">
+    <div class="challenge-banner-content">
+      <span class="banner-ikon">⚔️</span>
+      <span id="challengeBannerText">Kamu menerima tantangan skor!</span>
+      <button id="btnTerimaTantangan" class="btn-primary banner-btn">Terima Tantangan ▶</button>
+      <button id="btnTutupBanner" class="banner-close" aria-label="Tutup">✕</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- HEADER ATAS (NAV & AUTH) -->
+    <header class="app-topbar">
+      <div class="topbar-brand">
+        <span class="logo-emoji">🎮</span>
+        <span class="logo-text">SakuGame</span>
+      </div>
+      <div class="topbar-actions" id="topbarActions">
+        <!-- Notifikasi Bell (Logged In) -->
+        <button id="btnNotif" class="topbar-icon-btn" style="display:none;" aria-label="Notifikasi">
+          <span>🔔</span>
+          <span id="notifBadge" class="notif-badge" style="display:none;">0</span>
+        </button>
+        <!-- User Profile Pill (Logged In) -->
+        <button id="btnTopProfile" class="user-pill-btn" style="display:none;">
+          <span class="user-pill-avatar" id="topAvatar">🎮</span>
+          <span class="user-pill-name" id="topUsername">Pemain</span>
+          <span class="user-pill-level" id="topLevelBadge">Lvl 0</span>
+        </button>
+        <!-- Login / Register Button (Guest) -->
+        <button id="btnOpenAuth" class="btn-primary topbar-auth-btn">Masuk / Daftar</button>
+      </div>
+    </header>
+
+    <header class="hero">
+      <h1>🎮 SakuGame</h1>
+      <p class="subtitle" id="heroSubtitle">Pilih game, kumpulkan XP, dan raih puncak leaderboard!</p>
+      
+      <!-- SAPAAN USER / GUEST BANNER -->
+      <div class="hero-action" id="greetingArea">
+        <div class="greeting-card">
+          <div class="greeting-main-row">
+            <div class="greeting-user-box">
+              <span class="greeting-text" id="greetingText">Halo! 👋</span>
+              <span class="greeting-badge" id="greetingBadge">Mode Tamu</span>
+            </div>
+            <button class="btn-ganti-nama" id="btnGantiNama">Masuk / Daftar</button>
+          </div>
+          <div class="greeting-stats-row" id="greetingStatsRow">
+            <span class="greeting-streak" id="greetingStreak">🔥 Masuk untuk mulai streak</span>
+            <span class="greeting-level" id="greetingLevel" style="display:none;"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-content">
+      <!-- HERO QUICK PLAY -->
+      <div class="quick-play-section" id="quickPlaySection" style="display:none;">
+        <button class="btn-quick-play btn-primary" id="btnQuickPlay">▶ Main Sekarang</button>
+      </div>
+
+      <!-- TANTANGAN HARI INI (B3) -->
+      <div class="challenge-section" id="challengeSection">
+        <div class="challenge-card" id="challengeCard">
+          <span class="challenge-ikon" id="challengeIcon">🎯</span>
+          <div class="challenge-detail">
+            <div class="challenge-header-row">
+              <p class="challenge-title">Tantangan Harian</p>
+              <span id="challengeStatusBadge" class="challenge-badge-active">Aktif</span>
+            </div>
+            <p class="challenge-text" id="challengeText">Capai skor 100 di Memory Card hari ini!</p>
+            <div id="challengeReward" class="challenge-reward">+50 XP Bonus ⭐</div>
+          </div>
+          <button class="btn-challenge btn-primary" id="btnChallenge">▶ Main</button>
+        </div>
+      </div>
+
+      <section class="stats-section">
+        <div class="stats-grid" id="statsBar">
+          <div class="stat-item">
+            <span class="stat-angka" id="statTotalGame">-</span>
+            <span class="stat-label">Game</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-angka" id="statTotalPemain">-</span>
+            <span class="stat-label">Pemain</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-angka" id="statTotalRekor">-</span>
+            <span class="stat-label">Rekor</span>
+          </div>
+          <div class="stat-item highlight-juara">
+            <span class="stat-angka" id="statJuaraNama">-</span>
+            <span class="stat-label">Juara Global 👑</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="trending-section" id="trendingSection" style="display:none;">
+        <h3 class="section-title">🔥 Trending Sekarang</h3>
+        <div class="trending-list" id="trendingList"></div>
+      </div>
+
+      <section class="game-explorer" id="gameExplorer">
+        <div class="explorer-header">
+          <h3 class="section-title">🎮 Jelajahi Game</h3>
+          <div class="explorer-controls">
+            <div class="cari-wrapper">
+              <input type="text" id="inputCari" placeholder="🔍 Cari game...">
+            </div>
+            <div class="filter-bar" id="filterBar">
+              <button class="filter-tab aktif" data-kategori="semua">Semua</button>
+              <button class="filter-tab" data-kategori="kata">Kata</button>
+              <button class="filter-tab" data-kategori="puzzle">Puzzle</button>
+              <button class="filter-tab" data-kategori="strategi">Strategi</button>
+              <button class="filter-tab" data-kategori="arcade">Arcade</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Game cards akan dirender via JS -->
+        </div>
+        <p class="pesan-kosong" id="pesanKosong" style="display:none;">Game tidak ditemukan.</p>
+      </section>
+
+      <!-- SECTION LEADERBOARD -->
+      <section class="leaderboard-section" id="leaderboardSection">
+        <div class="section-header">
+          <h3 class="section-title">🏆 Top Global SakuGame</h3>
+          <div class="leaderboard-tabs" id="leaderboardTabs">
+            <button class="tab-btn aktif" data-game="tebak-kata">Kata</button>
+            <button class="tab-btn" data-game="memory-card">Memory</button>
+            <button class="tab-btn" data-game="tic-tac-toe">Tic-Tac-Toe</button>
+            <button class="tab-btn" data-game="space-shooter">Space</button>
+          </div>
+        </div>
+
+        <div class="leaderboard-container card-blur">
+          <!-- Weekly Champion Banner (C2) -->
+          <div class="weekly-champ-callout" id="weeklyChampCallout" style="display:none;">
+            <span class="weekly-crown">👑</span>
+            <span id="weeklyChampText">Juara Minggu Lalu: -</span>
+          </div>
+
+          <!-- Filter Periode -->
+          <div class="period-filter" id="periodFilter">
+            <button class="period-btn aktif" data-period="semua">Semua Waktu</button>
+            <button class="period-btn" data-period="minggu">Minggu Ini</button>
+            <button class="period-btn" data-period="hari">Hari Ini</button>
+          </div>
+
+          <!-- Podium Top 3 (desktop) -->
+          <div class="podium-wrapper" id="podiumContainer">
+            <div class="podium p2">
+              <div class="avatar" id="p2-avatar">?</div>
+              <div class="podium-info">
+                <div class="name" id="p2-name">-</div>
+                <div class="score" id="p2-score">0</div>
+              </div>
+              <div class="step">2</div>
+            </div>
+            <div class="podium p1">
+              <div class="crown">👑</div>
+              <div class="avatar" id="p1-avatar">?</div>
+              <div class="podium-info">
+                <div class="name" id="p1-name">-</div>
+                <div class="score" id="p1-score">0</div>
+              </div>
+              <div class="step">1</div>
+            </div>
+            <div class="podium p3">
+              <div class="avatar" id="p3-avatar">?</div>
+              <div class="podium-info">
+                <div class="name" id="p3-name">-</div>
+                <div class="score" id="p3-score">0</div>
+              </div>
+              <div class="step">3</div>
+            </div>
+          </div>
+
+          <!-- List Peringkat 4-10 -->
+          <div class="rank-list" id="rankList">
+            <!-- Isi di-generate via JS -->
+          </div>
+
+          <!-- Status Peringkat User -->
+          <div class="user-rank-card" id="userRankCard">
+            <div class="user-info">
+              <div class="user-rank-val" id="userRankVal">#--</div>
+              <div class="user-detail">
+                <div class="user-name" id="userRankName">---</div>
+                <div class="user-meta" id="userRankMeta">Mainkan game untuk masuk peringkat!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Template Kartu Game -->
+    <template id="tmplKartuGame">
+      <div class="kartu-game">
+        <div class="thumbnail">
+          <span class="badge-kategori"></span>
+          <span class="badge-populer" style="display:none;">🔥 Populer</span>
+          <span class="badge-rekormu" style="display:none;"></span>
+          <div class="thumb-dekor"></div>
+          <div class="thumb-ikon"></div>
+        </div>
+        <div class="kartu-info">
+          <div class="kartu-header">
+            <h2></h2>
+          </div>
+          <p class="deskripsi"></p>
+          <div class="kartu-footer">
+            <div class="top-player-box">
+              <span class="top-label">Juara 1:</span>
+              <span class="top-val">---</span>
+            </div>
+            <button class="btn-main btn-primary">▶ Main</button>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- BOTTOM NAV BAR (mobile only) -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Menu utama">
+    <button class="nav-item active" data-target="top">
+      <span class="nav-ikon">🏠</span>
+      <span class="nav-label">Beranda</span>
+    </button>
+    <button class="nav-item" data-target="gameExplorer">
+      <span class="nav-ikon">🎮</span>
+      <span class="nav-label">Game</span>
+    </button>
+    <button class="nav-item" data-target="leaderboardSection">
+      <span class="nav-ikon">🏆</span>
+      <span class="nav-label">Peringkat</span>
+    </button>
+    <button class="nav-item" data-target="profile">
+      <span class="nav-ikon">👤</span>
+      <span class="nav-label">Profil</span>
+    </button>
+  </nav>
+
+  <!-- MODAL AUTH (LOGIN / REGISTER / RECOVERY) -->
+  <div class="modal-overlay" id="authOverlay" style="display:none;">
+    <div class="auth-card modal-card">
+      <button class="modal-close-icon" id="authCloseIcon" aria-label="Tutup">✕</button>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tabLoginBtn">Masuk</button>
+        <button class="auth-tab-btn" id="tabRegisterBtn">Daftar</button>
+        <button class="auth-tab-btn" id="tabRecoverBtn">Lupa Password</button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <form id="formLogin" class="auth-form">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Username kamu" required maxlength="16" autocomplete="username" autocapitalize="none" autocorrect="off">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="pwd-input-group">
+            <input type="password" id="loginPassword" placeholder="Minimal 6 karakter" required autocomplete="current-password" autocapitalize="none" autocorrect="off">
+            <button type="button" class="btn-toggle-pwd" data-target="loginPassword" aria-label="Lihat Password">👁️</button>
+          </div>
+        </div>
+        <p id="loginError" class="pesan-error"></p>
+        <button type="submit" class="btn-primary auth-submit-btn btn-pill-44">Masuk ke SakuGame</button>
+        <p class="auth-switch-text">Belum punya akun? <a href="#" id="linkToRegister">Daftar sekarang</a></p>
+      </form>
+
+      <!-- FORM REGISTER -->
+      <form id="formRegister" class="auth-form" style="display:none;">
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="3-16 karakter (a-z, 0-9, _)" required maxlength="16" autocomplete="username" autocapitalize="none" autocorrect="off">
+          <span class="form-hint" id="regUsernameHint"></span>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="pwd-input-group">
+            <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required minlength="6" autocomplete="new-password" autocapitalize="none" autocorrect="off">
+            <button type="button" class="btn-toggle-pwd" data-target="regPassword" aria-label="Lihat Password">👁️</button>
+          </div>
+        </div>
+        <p id="regError" class="pesan-error"></p>
+        <button type="submit" class="btn-primary auth-submit-btn btn-pill-44">Buat Akun Baru</button>
+        <p class="auth-switch-text">Sudah punya akun? <a href="#" id="linkToLogin">Masuk</a></p>
+      </form>
+
+      <!-- RECOVERY CODE DISPLAY AFTER REGISTRATION -->
+      <div id="recoveryCodeBox" class="recovery-code-box" style="display:none;">
+        <div class="recovery-icon">🔐</div>
+        <h3>Simpan Kode Recovery Ini!</h3>
+        <p class="recovery-desc">Kode ini hanya ditampilkan <strong>sekali ini saja</strong>. Gunakan untuk mereset password jika lupa.</p>
+        <div class="recovery-code-display" id="displayedRecoveryCode">--------</div>
+        <button id="btnCopyRecovery" class="btn-primary btn-pill-44" style="margin-top:12px;width:100%;">📋 Salin Kode</button>
+        <button id="btnCloseRecoveryBox" class="btn-sekunder btn-pill-44" style="margin-top:8px;width:100%;">Saya Sudah Simpan 👍</button>
+      </div>
+
+      <!-- FORM RECOVERY / RESET PASSWORD -->
+      <form id="formRecover" class="auth-form" style="display:none;">
+        <div class="form-group">
+          <label for="recUsername">Username</label>
+          <input type="text" id="recUsername" placeholder="Username akun kamu" required autocomplete="username" autocapitalize="none" autocorrect="off">
+        </div>
+        <div class="form-group">
+          <label for="recCode">Kode Recovery (10 Karakter)</label>
+          <input type="text" id="recCode" placeholder="Masukkan kode recovery..." required maxlength="12" autocomplete="off" autocapitalize="none" autocorrect="off">
+        </div>
+        <div class="form-group">
+          <label for="recNewPass">Password Baru</label>
+          <div class="pwd-input-group">
+            <input type="password" id="recNewPass" placeholder="Minimal 6 karakter" required minlength="6" autocomplete="new-password" autocapitalize="none" autocorrect="off">
+            <button type="button" class="btn-toggle-pwd" data-target="recNewPass" aria-label="Lihat Password">👁️</button>
+          </div>
+        </div>
+        <p id="recError" class="pesan-error"></p>
+        <button type="submit" class="btn-primary auth-submit-btn btn-pill-44">Reset Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL NOTIFIKASI (B4) -->
+  <div class="modal-overlay" id="notifOverlay" style="display:none;">
+    <div class="notif-panel modal-card">
+      <div class="notif-panel-header">
+        <h3>🔔 Notifikasi</h3>
+        <button class="modal-close-icon" id="notifCloseIcon" aria-label="Tutup">✕</button>
+      </div>
+      <div class="notif-list" id="notifList">
+        <p class="notif-empty">Tidak ada notifikasi baru.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ONBOARDING (B7) -->
+  <div class="modal-overlay" id="onboardingOverlay" style="display:none;">
+    <div class="onboarding-card modal-card">
+      <div class="onboarding-slides" id="onboardingSlides">
+        <!-- Slide 1 -->
+        <div class="onboarding-slide active" data-slide="0">
+          <div class="onboarding-icon">🎮</div>
+          <h2>Selamat Datang di SakuGame!</h2>
+          <p>Koleksi game mini kasual seru langsung di browsermu — dari Tebak Kata, Memory Card, Tic-Tac-Toe, hingga Space Shooter.</p>
+        </div>
+        <!-- Slide 2 -->
+        <div class="onboarding-slide" data-slide="1">
+          <div class="onboarding-icon">🏆</div>
+          <h2>Kumpulkan XP & Buka Lencana</h2>
+          <p>Raih skor tinggi, naikkan level dari <em>Pemula</em> hingga <em>Legenda</em>, pertahankan Streak harian, dan kumpulkan 12 Lencana prestasi!</p>
+        </div>
+        <!-- Slide 3 -->
+        <div class="onboarding-slide" data-slide="2">
+          <div class="onboarding-icon">👑</div>
+          <h2>Puncaki Leaderboard Global</h2>
+          <p>Tantang temanmu dengan tautan tantangan skor dan jadilah Juara Mingguan di SakuGame!</p>
+        </div>
+      </div>
+      
+      <div class="onboarding-dots" id="onboardingDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="onboarding-actions">
+        <button id="btnOnboardSkip" class="btn-sekunder">Lewati</button>
+        <button id="btnOnboardNext" class="btn-primary">Lanjut ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROFIL ENHANCED (B1, B2, B6) -->
+  <div class="profile-overlay" id="profileOverlay" style="display:none;">
+    <div class="profile-panel" id="profilePanel">
+      <!-- STICKY HEADER -->
+      <div class="profile-panel-header">
+        <div class="profile-drag-handle"></div>
+        <button class="profile-close-x" id="profileCloseX" aria-label="Tutup">✕</button>
+        <div class="profile-header">
+          <div class="profile-avatar-wrapper">
+            <div class="profile-avatar" id="profileAvatar">🎮</div>
+            <button class="avatar-picker-mini-btn" id="avatarPickerToggle" title="Ganti Avatar">✏️</button>
+          </div>
+          <div class="profile-title-group">
+            <h3 class="profile-nama" id="profileNama">Pemain</h3>
+            <span class="profile-level-badge" id="profileLevelBadge">Level 0: Pemula</span>
+          </div>
+        </div>
+        <div class="profile-streak-badge" id="profileStreak">🔥 Masuk untuk mulai streak</div>
+      </div>
+
+      <!-- SCROLLABLE BODY -->
+      <div class="profile-panel-body">
+        <!-- XP PROGRESS BAR (B1) -->
+        <div class="profile-xp-section">
+          <div class="xp-bar-header">
+            <span class="xp-label">XP Progress</span>
+            <span class="xp-numbers" id="profileXpNumbers">0 / 50 XP</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="profileXpFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- AVATAR PICKER GRID -->
+        <div class="avatar-picker" id="avatarPicker" style="display:none;"></div>
+
+        <!-- 12 BADGES GRID (B2) -->
+        <div class="profile-badges-section">
+          <div class="badges-header-row">
+            <h4 class="badges-title">🏅 Lencana Prestasi (<span id="unlockedBadgesCount">0</span>/12)</h4>
+            <span class="badges-hint-text">Ketuk lencana untuk melihat caranya</span>
+          </div>
+          <div class="badges-grid" id="badgesGrid">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- STATS PER GAME -->
+        <div class="profile-section-title">📊 Rekor Skor Kamu</div>
+        <div class="profile-stats" id="profileStats"></div>
+      </div>
+
+      <!-- STICKY FOOTER -->
+      <div class="profile-panel-footer">
+        <div class="profile-actions-wrapper">
+          <button class="btn-primary btn-pill-44" id="btnShareProfile">📤 Bagikan Profil</button>
+          <div class="profile-actions-row">
+            <button class="btn-outline-purple-pill-44" id="btnChangePassword" style="display:none;">🔑 Ganti Password</button>
+            <button class="btn-outline-pill-44" id="profileLogoutBtn">🚪 Keluar</button>
+          </div>
+          <button class="btn-primary btn-pill-44" id="profileGuestLoginBtn" style="display:none;">Masuk / Daftar</button>
+          <button class="btn-close-pill-44" id="profileClose">✕ Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL LENCANA -->
+  <div class="modal-overlay" id="badgeDetailOverlay" style="display:none;">
+    <div class="modal-card badge-detail-card">
+      <div class="badge-detail-icon" id="badgeModalIcon">🏆</div>
+      <h3 id="badgeModalTitle" style="font-size:1.15rem; margin:0 0 6px;">Nama Lencana</h3>
+      <p id="badgeModalDesc" class="badge-modal-desc">Deskripsi</p>
+      <div id="badgeModalProgress" class="badge-modal-progress">Syarat & Progres</div>
+      <button class="btn-primary btn-pill-44" id="btnCloseBadgeModal" style="margin-top:16px; width:100%;">Tutup</button>
+    </div>
+  </div>
+
+  <!-- MODAL GANTI PASSWORD -->
+  <div class="modal-overlay" id="changePasswordOverlay" style="display:none; z-index:10002;">
+    <div class="modal-card" style="max-width:360px; padding:24px 20px;">
+      <h3 style="font-size:1.1rem; margin:0 0 16px; text-align:center;">🔑 Ganti Password</h3>
+      <div class="password-field-wrapper">
+        <input type="password" id="cpOldPassword" placeholder="Password lama" autocomplete="current-password"
+               autocapitalize="none" autocorrect="off" class="auth-input" style="width:100%;">
+        <button class="password-toggle" data-target="cpOldPassword" type="button">👁️</button>
+      </div>
+      <div class="password-field-wrapper" style="margin-top:10px;">
+        <input type="password" id="cpNewPassword" placeholder="Password baru (min 6 karakter)" autocomplete="new-password"
+               autocapitalize="none" autocorrect="off" class="auth-input" style="width:100%;">
+        <button class="password-toggle" data-target="cpNewPassword" type="button">👁️</button>
+      </div>
+      <div class="password-field-wrapper" style="margin-top:10px;">
+        <input type="password" id="cpConfirmPassword" placeholder="Ulangi password baru" autocomplete="new-password"
+               autocapitalize="none" autocorrect="off" class="auth-input" style="width:100%;">
+        <button class="password-toggle" data-target="cpConfirmPassword" type="button">👁️</button>
+      </div>
+      <p id="cpMessage" class="pesan-error" style="margin-top:10px;"></p>
+      <button class="btn-primary btn-pill-44" id="btnSubmitChangePassword" style="width:100%; margin-top:12px;">Ganti Password</button>
+      <button class="btn-outline-pill-44" id="btnCloseChangePassword" style="width:100%; margin-top:8px;">Batal</button>
+    </div>
+  </div>
+
+  <!-- BANNER WAJIB GANTI PASSWORD -->
+  <div id="mustChangePasswordBanner" style="display:none; position:fixed; top:0; left:0; right:0; z-index:10003; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; padding:10px 16px; text-align:center; font-size:0.85rem; font-weight:600; cursor:pointer;">
+    ⚠️ Passwordmu masih password sementara. Ketuk di sini untuk menggantinya sekarang.
+  </div>
+
+  <script src="{{ url_for('static', filename='game-helper.js') }}?v=16"></script>
+  <script src="{{ url_for('static', filename='menu.js') }}?v=16"></script>
+  <script src="/static/audio-manager.js?v=5"></script>
+  <script src="{{ url_for('static', filename='cursor.js') }}?v=1"></script>
+</body>
+</html>

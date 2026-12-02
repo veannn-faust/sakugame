@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Shooter - SakuGame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='space-shooter.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="tombol-kembali">← Menu Utama</a>
+    <h1>🚀 Space Shooter</h1>
+
+    <div class="info-bar">
+      <div class="info-item">Skor: <span id="skor">0</span></div>
+      <div class="info-item">Nyawa: <span id="nyawa">3</span></div>
+    </div>
+
+    <p class="instruksi-keyboard">⌨️ Panah kiri/kanan (atau A/D) gerak, Spasi tembak — atau pakai tombol di bawah kalau di HP</p>
+
+    <canvas id="canvasGame" width="400" height="500"></canvas>
+
+    <div class="kontrol-mobile" id="kontrolMobile">
+      <div class="grup-gerak">
+        <button type="button" id="btnKiri" class="tombol-kontrol" aria-label="Gerak kiri">◀</button>
+        <button type="button" id="btnKanan" class="tombol-kontrol" aria-label="Gerak kanan">▶</button>
+      </div>
+      <button type="button" id="btnTembak" class="tombol-kontrol tombol-tembak" aria-label="Tembak">🔫</button>
+    </div>
+
+    <p id="pesanStatus" class="pesan-status"></p>
+
+    <div class="aksi">
+      <button id="btnCaraMain" class="btn btn-sekunder" onclick="if(window.SakuGameHelper)SakuGameHelper.showCaraMain('space-shooter')">📖 Cara Main</button>
+      <button id="btnMainLagi" class="btn btn-utama" style="display:none;">🔄 Main Lagi</button>
+    </div>
+
+    <div class="leaderboard">
+      <h3>🏆 Skor Tertinggi</h3>
+      <ol id="daftarSkor"><li>Memuat...</li></ol>
+    </div>
+  </div>
+
+  <script src="/static/audio-manager.js?v=5"></script>
+  <script src="{{ url_for('static', filename='game-helper.js') }}"></script>
+  <script src="{{ url_for('static', filename='space-shooter.js') }}"></script>
+  <script src="{{ url_for('static', filename='cursor.js') }}?v=1"></script>
+</body>
+</html>

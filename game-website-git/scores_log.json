@@ -1,0 +1,250 @@
+[
+  {
+    "game": "space-shooter",
+    "nama": "HR",
+    "skor": 95,
+    "timestamp": "2026-10-01T08:43:28.602173+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "HR",
+    "skor": 135,
+    "timestamp": "2026-10-01T08:44:02.124777+00:00"
+  },
+  {
+    "game": "memory-card",
+    "nama": "keong balap",
+    "skor": 60,
+    "timestamp": "2026-10-01T08:45:20.250126+00:00"
+  },
+  {
+    "game": "tebak-kata",
+    "nama": "keong balap",
+    "skor": 121,
+    "timestamp": "2026-10-01T08:46:25.848175+00:00"
+  },
+  {
+    "game": "tebak-kata",
+    "nama": "keong balap",
+    "skor": 57,
+    "timestamp": "2026-10-01T08:47:40.864000+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 0,
+    "timestamp": "2026-10-01T08:48:03.143377+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 85,
+    "timestamp": "2026-10-01T08:48:20.408716+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 95,
+    "timestamp": "2026-10-01T09:34:40.567298+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 95,
+    "timestamp": "2026-10-01T10:30:24.046915+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 20,
+    "timestamp": "2026-10-01T10:39:20.841387+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 0,
+    "timestamp": "2026-10-01T10:39:56.676553+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 105,
+    "timestamp": "2026-10-01T12:25:30.583356+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 230,
+    "timestamp": "2026-10-01T12:25:59.861386+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 65,
+    "timestamp": "2026-10-01T12:26:13.026589+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 65,
+    "timestamp": "2026-10-01T12:26:27.700454+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 20,
+    "timestamp": "2026-10-01T12:26:39.366867+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 55,
+    "timestamp": "2026-10-01T12:26:53.076851+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 35,
+    "timestamp": "2026-10-01T12:27:05.576552+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 105,
+    "timestamp": "2026-10-01T12:27:23.756172+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 85,
+    "timestamp": "2026-10-01T12:27:40.456150+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 115,
+    "timestamp": "2026-10-01T12:28:00.912748+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 210,
+    "timestamp": "2026-10-01T12:28:29.109767+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "vin",
+    "skor": 270,
+    "timestamp": "2026-10-01T12:35:03.825957+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "vin",
+    "skor": 155,
+    "timestamp": "2026-10-01T12:35:43.430528+00:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "keong balap",
+    "skor": 65,
+    "timestamp": "2026-10-01T12:47:31.157227+00:00"
+  },
+  {
+    "game": "memory-card",
+    "nama": "vin",
+    "skor": 115,
+    "timestamp": "2026-10-01T21:55:58.387129+00:00",
+    "level": "mudah",
+    "tema": "TKJ",
+    "mode_acak": true,
+    "waktu": 42
+  },
+  {
+    "game": "memory-card",
+    "nama": "vin",
+    "skor": 131,
+    "timestamp": "2026-10-01T21:58:48.057611+00:00",
+    "level": "sedang",
+    "tema": "Luar Angkasa",
+    "mode_acak": true,
+    "waktu": 134
+  },
+  {
+    "game": "memory-card",
+    "nama": "farid",
+    "skor": 110,
+    "timestamp": "2026-10-02T12:53:58.826169+00:00",
+    "level": "mudah",
+    "tema": "Luar Angkasa",
+    "mode_acak": false,
+    "waktu": 22
+  },
+  {
+    "game": "memory-card",
+    "nama": "vin",
+    "skor": 262,
+    "timestamp": "2026-10-02T20:51:53.364756+00:00",
+    "level": "sulit",
+    "tema": "TKJ",
+    "mode_acak": false,
+    "waktu": 111
+  },
+  {
+    "game": "space-shooter",
+    "nama": "vin",
+    "skor": 200,
+    "timestamp": "2026-10-02T22:06:59.950310+00:00"
+  },
+  {
+    "game": "tebak-kata",
+    "nama": "Tamu-9999",
+    "skor": 150,
+    "timestamp": "2026-10-03T08:22:35.776333+07:00",
+    "is_guest": true
+  },
+  {
+    "game": "tebak-kata",
+    "nama": "vin",
+    "skor": 100,
+    "timestamp": "2026-10-03T10:54:14.572395+07:00"
+  },
+  {
+    "game": "space-shooter",
+    "nama": "Tamu-3403",
+    "skor": 10,
+    "timestamp": "2026-10-03T10:55:30.617523+07:00",
+    "is_guest": true
+  },
+  {
+    "game": "space-shooter",
+    "nama": "Tamu-4571",
+    "skor": 150,
+    "timestamp": "2026-10-03T10:55:54.365194+07:00",
+    "is_guest": true
+  },
+  {
+    "game": "space-shooter",
+    "nama": "Tamu-1383",
+    "skor": 0,
+    "timestamp": "2026-10-03T21:08:04.058510+07:00",
+    "is_guest": true
+  },
+  {
+    "game": "space-shooter",
+    "nama": "Tamu-5167",
+    "skor": 125,
+    "timestamp": "2026-10-03T21:08:24.996159+07:00",
+    "is_guest": true
+  },
+  {
+    "game": "memory-card",
+    "nama": "Tamu-3470",
+    "skor": 58,
+    "timestamp": "2026-10-25T18:46:18.770457+07:00",
+    "is_guest": true,
+    "level": "mudah",
+    "tema": "Hewan",
+    "mode_acak": false,
+    "waktu": 70
+  }
+]

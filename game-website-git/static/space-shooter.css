@@ -1,0 +1,142 @@
+.tombol-kembali {
+  display: inline-block;
+  color: #94a3b8;
+  text-decoration: none;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.tombol-kembali:hover {
+  color: #8b5cf6;
+}
+
+.info-bar {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+.info-item span {
+  color: #8b5cf6;
+}
+
+.instruksi-keyboard {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+#canvasGame {
+  background-color: #0b1120;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 20px;
+  max-width: 100%;
+  touch-action: none; /* biar jari di canvas nggak nge-scroll halaman */
+}
+
+/* ===== KONTROL SENTUH (HP) ===== */
+.kontrol-mobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 400px;
+  margin: 0 auto 20px;
+  padding: 0 4px;
+}
+
+.grup-gerak {
+  display: flex;
+  gap: 10px;
+}
+
+.tombol-kontrol {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #334155;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 1.4rem;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: background-color 0.15s, transform 0.1s, border-color 0.15s;
+}
+
+.tombol-kontrol:hover {
+  border-color: #8b5cf6;
+}
+
+.tombol-kontrol:active,
+.tombol-kontrol.aktif {
+  background-color: #8b5cf6;
+  border-color: #8b5cf6;
+  transform: scale(0.9);
+}
+
+.tombol-tembak {
+  border-color: #ef4444;
+  font-size: 1.3rem;
+}
+
+.tombol-tembak:active,
+.tombol-tembak.aktif {
+  background-color: #ef4444;
+  border-color: #ef4444;
+}
+
+.pesan-status {
+  min-height: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #22c55e;
+}
+
+.aksi {
+  margin-bottom: 40px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-utama {
+  background-color: #8b5cf6;
+  color: white;
+}
+
+.leaderboard {
+  background-color: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.leaderboard h3 {
+  font-family: 'Poppins', sans-serif;
+  color: #facc15;
+  margin-top: 0;
+}
+
+.leaderboard ol {
+  text-align: left;
+  padding-left: 20px;
+  color: #cbd5e1;
+}

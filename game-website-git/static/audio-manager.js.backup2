@@ -1,0 +1,146 @@
+// Audio Manager for SakuGame (Web Audio API with HTML5 Audio Fallback & .wav support)
+const SoundManager = {
+    sounds: {},
+    ctx: null,
+    audioCache: new Map(),
+    isMuted: localStorage.getItem('sakugame-muted') === 'true',
+
+    init() {
+        if (!this.ctx) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioCtx();
+            } catch (e) {
+                console.warn('Web Audio API not supported:', e);
+            }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+        }
+    },
+
+    preloadSounds(soundList) {
+        soundList.forEach(name => {
+            this.init();
+            const url = `/static/assets/sounds/${name}.wav`;
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status} for ${url}`);
+                    return response.arrayBuffer();
+                })
+                .then(arrayBuffer => {
+                    if (!this.ctx) throw new Error('AudioContext not initialized');
+                    return this.ctx.decodeAudioData(arrayBuffer);
+                })
+                .then(audioBuffer => {
+                    this.audioCache.set(name, audioBuffer);
+                })
+                .catch(err => console.warn(`Failed to preload sound "${name}" from ${url}:`, err.message));
+        });
+    },
+
+    playSound(name, volume = 1.0) {
+        if (this.isMuted) return;
+        this.init();
+        const audioBuffer = this.audioCache.get(name);
+        if (!audioBuffer) {
+            this.playSoundFallback(name, volume);
+            return;
+        }
+        try {
+            if (this.ctx && this.ctx.state === 'suspended') {
+                this.ctx.resume();
+            }
+            const source = this.ctx.createBufferSource();
+            const gainNode = this.ctx.createGain();
+            gainNode.gain.value = volume;
+            source.buffer = audioBuffer;
+            source.connect(gainNode);
+            gainNode.connect(this.ctx.destination);
+            source.start(0);
+        } catch (e) {
+            console.warn(`Web Audio API play error for ${name}:`, e);
+            this.playSoundFallback(name, volume);
+        }
+    },
+
+    playSoundFallback(name, volume) {
+        if (this.isMuted) return;
+        const audio = new Audio(`/static/assets/sounds/${name}.wav`);
+        audio.volume = volume;
+        audio.play().catch(e => console.warn(`Fallback audio play failed for ${name}:`, e));
+    },
+
+    toggleMute() {
+        this.isMuted = !this.isMuted;
+        localStorage.setItem('sakugame-muted', this.isMuted);
+        this.updateAllMuteButtons();
+        return this.isMuted;
+    },
+
+    getMuteState() {
+        return this.isMuted;
+    },
+
+    updateAllMuteButtons() {
+        document.querySelectorAll('.sound-toggle').forEach(btn => {
+            btn.textContent = this.isMuted ? '🔇' : '🔊';
+            btn.title = this.isMuted ? 'Unmute sound' : 'Mute sound';
+        });
+    },
+
+    createMuteButton(parent = document.body) {
+        const btn = document.createElement('button');
+        btn.className = 'sound-toggle';
+        btn.style.cssText = `
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 999;
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #fff;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        `;
+        btn.addEventListener('mouseenter', () => btn.style.background = 'rgba(0,0,0,0.8)');
+        btn.addEventListener('mouseleave', () => btn.style.background = 'rgba(0,0,0,0.6)');
+        btn.addEventListener('click', () => this.toggleMute());
+        this.updateAllMuteButtons();
+        if (parent) parent.appendChild(btn);
+        return btn;
+    },
+
+    // Convenience methods
+    playClick(vol = 0.6) { this.playSound('click', vol); },
+    playType(vol = 0.5) { this.playSound('type', vol); },
+    playCorrect(vol = 0.8) { this.playSound('correct', vol); },
+    playWrong(vol = 0.8) { this.playSound('wrong', vol); },
+    playTimeout(vol = 1.0) { this.playSound('timeout', vol); },
+    playWinWord(vol = 1.0) { this.playSound('win-word', vol); },
+    playCardFlip(vol = 0.7) { this.playSound('card-flip', vol); },
+    playMatch(vol = 0.8) { this.playSound('match', vol); },
+    playMismatch(vol = 0.8) { this.playSound('mismatch', vol); },
+    playWinMemory(vol = 1.0) { this.playSound('win-memory', vol); },
+    playPlace(vol = 0.7) { this.playSound('place', vol); },
+    playShoot(vol = 0.8) { this.playSound('shoot', vol); }
+    playHit(vol = 0.8) { this.playSound("hit", vol); },
+    playExplosion(vol = 1.0) { this.playSound("explosion", vol); },
+    playGameOver(vol = 1.0) { this.playSound("gameover", vol); },
+    playLevelUp(vol = 1.0) { this.playSound("levelup", vol); },
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("click", function initAudio() { SoundManager.init(); document.removeEventListener("click", initAudio); });
+    const container = document.querySelector('.sound-toggle-container') || document.body;
+    if (!document.querySelector('.sound-toggle')) {
+        SoundManager.createMuteButton(container);
+    }
+});

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe - SakuGame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tic-tac-toe.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="tombol-kembali">← Menu Utama</a>
+    <h1>⭕ Tic-Tac-Toe</h1>
+
+    <div id="setupNama" class="setup-nama">
+      <input type="text" id="inputP1" placeholder="Nama Pemain 1 (X)" maxlength="15">
+      <input type="text" id="inputP2" placeholder="Nama Pemain 2 (O)" maxlength="15">
+      <button id="btnMulaiMatch" class="btn btn-utama">Mulai Main</button>
+    </div>
+
+    <div id="areaGame" style="display:none;">
+      <div class="info-bar">
+        <div class="info-item" id="labelP1">Pemain 1 (X): <span id="skorP1">0</span></div>
+        <div class="info-item" id="labelSeri">Seri: <span id="skorSeri">0</span></div>
+        <div class="info-item" id="labelP2">Pemain 2 (O): <span id="skorP2">0</span></div>
+      </div>
+
+      <p id="giliranInfo" class="giliran-info">Giliran: <span id="pemainGiliran">-</span></p>
+
+      <div id="papanTTT" class="papan-ttt"></div>
+
+      <p id="pesanStatus" class="pesan-status"></p>
+
+      <div class="aksi">
+        <button id="btnCaraMain" class="btn btn-sekunder" onclick="if(window.SakuGameHelper)SakuGameHelper.showCaraMain('tic-tac-toe')">📖 Cara Main</button>
+        <button id="btnMainLagi" class="btn btn-utama">🔄 Main Lagi (round baru)</button>
+      </div>
+    </div>
+
+    <div class="leaderboard">
+      <h3>🏆 Skor Tertinggi</h3>
+      <ol id="daftarSkor"><li>Memuat...</li></ol>
+    </div>
+  </div>
+
+  <script src="/static/audio-manager.js?v=5"></script>
+  <script src="{{ url_for('static', filename='game-helper.js') }}"></script>
+  <script src="{{ url_for('static', filename='tic-tac-toe.js') }}"></script>
+  <script src="{{ url_for('static', filename='cursor.js') }}?v=1"></script>
+</body>
+</html>
