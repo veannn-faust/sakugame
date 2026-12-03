@@ -1,0 +1,27 @@
+# Python
+venv/
+venv.bak*/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment / secret — jangan pernah di-commit
+.env
+.env.test
+.secret_key
+
+# Backup internal & file .bak
+backup_*
+*.bak
+*.backup*
+*~*
+
+# Data sesi (aktif) — jangan di-commit
+sessions.json
+scores_log.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
